@@ -1,5 +1,4 @@
-﻿
-namespace AyaSolhi_MVC.Models
+﻿namespace AyaSolhi_MVC.Entity
 {
     public class BookAuthor
     {

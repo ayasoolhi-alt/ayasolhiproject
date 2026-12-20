@@ -1,12 +1,11 @@
-﻿
-namespace AyaSolhi_MVC.Models
+﻿using AyaSolhi_MVC.Models;
+
+namespace AyaSolhi_MVC.Entity
 {
-    public class Reservation
+    public class Favorite
     {
         public int Id { get; set; }
-        public DateTime ReservationDate { get; set; } = DateTime.UtcNow;
-        public DateTime? ExpirationDate { get; set; }
-        public string Status { get; set; } = "Pending";
+        public DateTime AddedAt { get; set; } = DateTime.UtcNow;
 
         public string UserId { get; set; } = string.Empty;
         public ApplicationUser User { get; set; } = null!;

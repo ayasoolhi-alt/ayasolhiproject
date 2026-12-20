@@ -1,16 +1,28 @@
-﻿
-namespace AyaSolhi_MVC.Models
+﻿using System.ComponentModel.DataAnnotations;
+
+namespace AyaSolhi_MVC.Entity
 {
     public class Book
     {
         public int Id { get; set; }
-        public string Title { get; set; } = string.Empty;
-        public string ISBN { get; set; } = string.Empty;
-        public string? Description { get; set; }
-        public string? CoverImage { get; set; }
-        public DateTime PublishedDate { get; set; }
-        public int CategoryId { get; set; }
 
+        [Required, MaxLength(200)]
+        public string Title { get; set; } = string.Empty;
+
+        [Required, MaxLength(20)]
+        public string ISBN { get; set; } = string.Empty;
+
+        [MaxLength(2000)]
+        public string? Description { get; set; }
+
+        [MaxLength(300)]
+        public string? CoverImage { get; set; }
+
+        public DateTime PublishedDate { get; set; }
+
+        public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
+
+        public int CategoryId { get; set; }
         public Category Category { get; set; } = null!;
 
         public ICollection<BookAuthor> BookAuthors { get; set; } = new List<BookAuthor>();

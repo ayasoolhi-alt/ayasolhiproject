@@ -22,7 +22,7 @@ namespace AyaSolhi_MVC.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
-            modelBuilder.Entity("AyaSolhi_MVC.Models.ApplicationUser", b =>
+            modelBuilder.Entity("AyaSolhi_MVC.Entity.ApplicationUser", b =>
                 {
                     b.Property<string>("Id")
                         .HasColumnType("nvarchar(450)");
@@ -34,6 +34,9 @@ namespace AyaSolhi_MVC.Migrations
                         .IsConcurrencyToken()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
                     b.Property<string>("Email")
                         .HasMaxLength(256)
                         .HasColumnType("nvarchar(256)");
@@ -43,7 +46,8 @@ namespace AyaSolhi_MVC.Migrations
 
                     b.Property<string>("FullName")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(150)
+                        .HasColumnType("nvarchar(150)");
 
                     b.Property<bool>("LockoutEnabled")
                         .HasColumnType("bit");
@@ -91,7 +95,7 @@ namespace AyaSolhi_MVC.Migrations
                     b.ToTable("AspNetUsers", (string)null);
                 });
 
-            modelBuilder.Entity("AyaSolhi_MVC.Models.Author", b =>
+            modelBuilder.Entity("AyaSolhi_MVC.Entity.Author", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -100,18 +104,20 @@ namespace AyaSolhi_MVC.Migrations
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
                     b.Property<string>("Biography")
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(2000)
+                        .HasColumnType("nvarchar(2000)");
 
                     b.Property<string>("FullName")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(150)
+                        .HasColumnType("nvarchar(150)");
 
                     b.HasKey("Id");
 
                     b.ToTable("Authors");
                 });
 
-            modelBuilder.Entity("AyaSolhi_MVC.Models.Book", b =>
+            modelBuilder.Entity("AyaSolhi_MVC.Entity.Book", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -123,30 +129,40 @@ namespace AyaSolhi_MVC.Migrations
                         .HasColumnType("int");
 
                     b.Property<string>("CoverImage")
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(300)
+                        .HasColumnType("nvarchar(300)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
 
                     b.Property<string>("Description")
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(2000)
+                        .HasColumnType("nvarchar(2000)");
 
                     b.Property<string>("ISBN")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
 
                     b.Property<DateTime>("PublishedDate")
                         .HasColumnType("datetime2");
 
                     b.Property<string>("Title")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
 
                     b.HasKey("Id");
 
                     b.HasIndex("CategoryId");
 
+                    b.HasIndex("ISBN")
+                        .IsUnique();
+
                     b.ToTable("Books");
                 });
 
-            modelBuilder.Entity("AyaSolhi_MVC.Models.BookAuthor", b =>
+            modelBuilder.Entity("AyaSolhi_MVC.Entity.BookAuthor", b =>
                 {
                     b.Property<int>("BookId")
                         .HasColumnType("int");
@@ -161,7 +177,7 @@ namespace AyaSolhi_MVC.Migrations
                     b.ToTable("BookAuthors");
                 });
 
-            modelBuilder.Entity("AyaSolhi_MVC.Models.BookCopy", b =>
+            modelBuilder.Entity("AyaSolhi_MVC.Entity.BookCopy", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -174,14 +190,16 @@ namespace AyaSolhi_MVC.Migrations
 
                     b.Property<string>("CopyCode")
                         .IsRequired()
-                        .HasColumnType("nvarchar(450)");
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
 
                     b.Property<int>("ShelfId")
                         .HasColumnType("int");
 
                     b.Property<string>("Status")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
 
                     b.HasKey("Id");
 
@@ -195,7 +213,7 @@ namespace AyaSolhi_MVC.Migrations
                     b.ToTable("BookCopies");
                 });
 
-            modelBuilder.Entity("AyaSolhi_MVC.Models.BorrowRequest", b =>
+            modelBuilder.Entity("AyaSolhi_MVC.Entity.BorrowRequest", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -207,14 +225,22 @@ namespace AyaSolhi_MVC.Migrations
                         .HasColumnType("int");
 
                     b.Property<string>("Message")
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<DateTime?>("ProcessedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("ProcessedByUserId")
+                        .HasColumnType("nvarchar(450)");
 
                     b.Property<DateTime>("RequestDate")
                         .HasColumnType("datetime2");
 
                     b.Property<string>("Status")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
 
                     b.Property<string>("UserId")
                         .IsRequired()
@@ -224,12 +250,14 @@ namespace AyaSolhi_MVC.Migrations
 
                     b.HasIndex("BookId");
 
+                    b.HasIndex("ProcessedByUserId");
+
                     b.HasIndex("UserId");
 
                     b.ToTable("BorrowRequests");
                 });
 
-            modelBuilder.Entity("AyaSolhi_MVC.Models.Category", b =>
+            modelBuilder.Entity("AyaSolhi_MVC.Entity.Category", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -238,18 +266,23 @@ namespace AyaSolhi_MVC.Migrations
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
                     b.Property<string>("Description")
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
 
                     b.Property<string>("Name")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("Name")
+                        .IsUnique();
 
                     b.ToTable("Categories");
                 });
 
-            modelBuilder.Entity("AyaSolhi_MVC.Models.Conversation", b =>
+            modelBuilder.Entity("AyaSolhi_MVC.Entity.Conversation", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -271,7 +304,7 @@ namespace AyaSolhi_MVC.Migrations
                     b.ToTable("Conversations");
                 });
 
-            modelBuilder.Entity("AyaSolhi_MVC.Models.Favorite", b =>
+            modelBuilder.Entity("AyaSolhi_MVC.Entity.Favorite", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -299,7 +332,7 @@ namespace AyaSolhi_MVC.Migrations
                     b.ToTable("Favorites");
                 });
 
-            modelBuilder.Entity("AyaSolhi_MVC.Models.Loan", b =>
+            modelBuilder.Entity("AyaSolhi_MVC.Entity.Loan", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -324,7 +357,8 @@ namespace AyaSolhi_MVC.Migrations
 
                     b.Property<string>("Status")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
 
                     b.Property<string>("UserId")
                         .IsRequired()
@@ -334,14 +368,16 @@ namespace AyaSolhi_MVC.Migrations
 
                     b.HasIndex("BookCopyId");
 
-                    b.HasIndex("BorrowRequestId");
+                    b.HasIndex("BorrowRequestId")
+                        .IsUnique()
+                        .HasFilter("[BorrowRequestId] IS NOT NULL");
 
                     b.HasIndex("UserId");
 
                     b.ToTable("Loans");
                 });
 
-            modelBuilder.Entity("AyaSolhi_MVC.Models.Message", b =>
+            modelBuilder.Entity("AyaSolhi_MVC.Entity.Message", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -351,7 +387,8 @@ namespace AyaSolhi_MVC.Migrations
 
                     b.Property<string>("Content")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(4000)
+                        .HasColumnType("nvarchar(4000)");
 
                     b.Property<int>("ConversationId")
                         .HasColumnType("int");
@@ -369,7 +406,7 @@ namespace AyaSolhi_MVC.Migrations
                     b.ToTable("Messages");
                 });
 
-            modelBuilder.Entity("AyaSolhi_MVC.Models.Notification", b =>
+            modelBuilder.Entity("AyaSolhi_MVC.Entity.Notification", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -379,7 +416,8 @@ namespace AyaSolhi_MVC.Migrations
 
                     b.Property<string>("Content")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
 
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("datetime2");
@@ -389,7 +427,8 @@ namespace AyaSolhi_MVC.Migrations
 
                     b.Property<string>("Title")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(150)
+                        .HasColumnType("nvarchar(150)");
 
                     b.Property<string>("UserId")
                         .IsRequired()
@@ -402,7 +441,7 @@ namespace AyaSolhi_MVC.Migrations
                     b.ToTable("Notifications");
                 });
 
-            modelBuilder.Entity("AyaSolhi_MVC.Models.Reservation", b =>
+            modelBuilder.Entity("AyaSolhi_MVC.Entity.Reservation", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -421,7 +460,8 @@ namespace AyaSolhi_MVC.Migrations
 
                     b.Property<string>("Status")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
 
                     b.Property<string>("UserId")
                         .IsRequired()
@@ -436,7 +476,7 @@ namespace AyaSolhi_MVC.Migrations
                     b.ToTable("Reservations");
                 });
 
-            modelBuilder.Entity("AyaSolhi_MVC.Models.Review", b =>
+            modelBuilder.Entity("AyaSolhi_MVC.Entity.Review", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -448,7 +488,8 @@ namespace AyaSolhi_MVC.Migrations
                         .HasColumnType("int");
 
                     b.Property<string>("Comment")
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(1000)
+                        .HasColumnType("nvarchar(1000)");
 
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("datetime2");
@@ -467,10 +508,13 @@ namespace AyaSolhi_MVC.Migrations
                     b.HasIndex("UserId", "BookId")
                         .IsUnique();
 
-                    b.ToTable("Reviews");
+                    b.ToTable("Reviews", t =>
+                        {
+                            t.HasCheckConstraint("CK_Reviews_Rating", "[Rating] BETWEEN 1 AND 5");
+                        });
                 });
 
-            modelBuilder.Entity("AyaSolhi_MVC.Models.Shelf", b =>
+            modelBuilder.Entity("AyaSolhi_MVC.Entity.Shelf", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -479,16 +523,22 @@ namespace AyaSolhi_MVC.Migrations
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
                     b.Property<string>("Description")
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(300)
+                        .HasColumnType("nvarchar(300)");
 
                     b.Property<string>("Location")
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
 
                     b.Property<string>("ShelfNumber")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("ShelfNumber")
+                        .IsUnique();
 
                     b.ToTable("Shelves");
                 });
@@ -626,26 +676,26 @@ namespace AyaSolhi_MVC.Migrations
                     b.ToTable("AspNetUserTokens", (string)null);
                 });
 
-            modelBuilder.Entity("AyaSolhi_MVC.Models.Book", b =>
+            modelBuilder.Entity("AyaSolhi_MVC.Entity.Book", b =>
                 {
-                    b.HasOne("AyaSolhi_MVC.Models.Category", "Category")
+                    b.HasOne("AyaSolhi_MVC.Entity.Category", "Category")
                         .WithMany("Books")
                         .HasForeignKey("CategoryId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.Navigation("Category");
                 });
 
-            modelBuilder.Entity("AyaSolhi_MVC.Models.BookAuthor", b =>
+            modelBuilder.Entity("AyaSolhi_MVC.Entity.BookAuthor", b =>
                 {
-                    b.HasOne("AyaSolhi_MVC.Models.Author", "Author")
-                        .WithMany("BookAuthors")
+                    b.HasOne("AyaSolhi_MVC.Entity.Author", "Author")
+                        .WithMany()
                         .HasForeignKey("AuthorId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("AyaSolhi_MVC.Models.Book", "Book")
+                    b.HasOne("AyaSolhi_MVC.Entity.Book", "Book")
                         .WithMany("BookAuthors")
                         .HasForeignKey("BookId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -656,18 +706,18 @@ namespace AyaSolhi_MVC.Migrations
                     b.Navigation("Book");
                 });
 
-            modelBuilder.Entity("AyaSolhi_MVC.Models.BookCopy", b =>
+            modelBuilder.Entity("AyaSolhi_MVC.Entity.BookCopy", b =>
                 {
-                    b.HasOne("AyaSolhi_MVC.Models.Book", "Book")
+                    b.HasOne("AyaSolhi_MVC.Entity.Book", "Book")
                         .WithMany("Copies")
                         .HasForeignKey("BookId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("AyaSolhi_MVC.Models.Shelf", "Shelf")
+                    b.HasOne("AyaSolhi_MVC.Entity.Shelf", "Shelf")
                         .WithMany("BookCopies")
                         .HasForeignKey("ShelfId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.Navigation("Book");
@@ -675,28 +725,35 @@ namespace AyaSolhi_MVC.Migrations
                     b.Navigation("Shelf");
                 });
 
-            modelBuilder.Entity("AyaSolhi_MVC.Models.BorrowRequest", b =>
+            modelBuilder.Entity("AyaSolhi_MVC.Entity.BorrowRequest", b =>
                 {
-                    b.HasOne("AyaSolhi_MVC.Models.Book", "Book")
+                    b.HasOne("AyaSolhi_MVC.Entity.Book", "Book")
                         .WithMany("BorrowRequests")
                         .HasForeignKey("BookId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("AyaSolhi_MVC.Models.ApplicationUser", "User")
+                    b.HasOne("AyaSolhi_MVC.Entity.ApplicationUser", "ProcessedByUser")
+                        .WithMany()
+                        .HasForeignKey("ProcessedByUserId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("AyaSolhi_MVC.Entity.ApplicationUser", "User")
                         .WithMany("BorrowRequests")
                         .HasForeignKey("UserId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.Navigation("Book");
 
+                    b.Navigation("ProcessedByUser");
+
                     b.Navigation("User");
                 });
 
-            modelBuilder.Entity("AyaSolhi_MVC.Models.Conversation", b =>
+            modelBuilder.Entity("AyaSolhi_MVC.Entity.Conversation", b =>
                 {
-                    b.HasOne("AyaSolhi_MVC.Models.ApplicationUser", "User")
+                    b.HasOne("AyaSolhi_MVC.Entity.ApplicationUser", "User")
                         .WithMany("Conversations")
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -705,15 +762,15 @@ namespace AyaSolhi_MVC.Migrations
                     b.Navigation("User");
                 });
 
-            modelBuilder.Entity("AyaSolhi_MVC.Models.Favorite", b =>
+            modelBuilder.Entity("AyaSolhi_MVC.Entity.Favorite", b =>
                 {
-                    b.HasOne("AyaSolhi_MVC.Models.Book", "Book")
+                    b.HasOne("AyaSolhi_MVC.Entity.Book", "Book")
                         .WithMany("Favorites")
                         .HasForeignKey("BookId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("AyaSolhi_MVC.Models.ApplicationUser", "User")
+                    b.HasOne("AyaSolhi_MVC.Entity.ApplicationUser", "User")
                         .WithMany("Favorites")
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -724,22 +781,23 @@ namespace AyaSolhi_MVC.Migrations
                     b.Navigation("User");
                 });
 
-            modelBuilder.Entity("AyaSolhi_MVC.Models.Loan", b =>
+            modelBuilder.Entity("AyaSolhi_MVC.Entity.Loan", b =>
                 {
-                    b.HasOne("AyaSolhi_MVC.Models.BookCopy", "BookCopy")
+                    b.HasOne("AyaSolhi_MVC.Entity.BookCopy", "BookCopy")
                         .WithMany("Loans")
                         .HasForeignKey("BookCopyId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("AyaSolhi_MVC.Models.BorrowRequest", "BorrowRequest")
-                        .WithMany("Loans")
-                        .HasForeignKey("BorrowRequestId");
+                    b.HasOne("AyaSolhi_MVC.Entity.BorrowRequest", "BorrowRequest")
+                        .WithOne("Loan")
+                        .HasForeignKey("AyaSolhi_MVC.Entity.Loan", "BorrowRequestId")
+                        .OnDelete(DeleteBehavior.Restrict);
 
-                    b.HasOne("AyaSolhi_MVC.Models.ApplicationUser", "User")
+                    b.HasOne("AyaSolhi_MVC.Entity.ApplicationUser", "User")
                         .WithMany("Loans")
                         .HasForeignKey("UserId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.Navigation("BookCopy");
@@ -749,9 +807,9 @@ namespace AyaSolhi_MVC.Migrations
                     b.Navigation("User");
                 });
 
-            modelBuilder.Entity("AyaSolhi_MVC.Models.Message", b =>
+            modelBuilder.Entity("AyaSolhi_MVC.Entity.Message", b =>
                 {
-                    b.HasOne("AyaSolhi_MVC.Models.Conversation", "Conversation")
+                    b.HasOne("AyaSolhi_MVC.Entity.Conversation", "Conversation")
                         .WithMany("Messages")
                         .HasForeignKey("ConversationId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -760,9 +818,9 @@ namespace AyaSolhi_MVC.Migrations
                     b.Navigation("Conversation");
                 });
 
-            modelBuilder.Entity("AyaSolhi_MVC.Models.Notification", b =>
+            modelBuilder.Entity("AyaSolhi_MVC.Entity.Notification", b =>
                 {
-                    b.HasOne("AyaSolhi_MVC.Models.ApplicationUser", "User")
+                    b.HasOne("AyaSolhi_MVC.Entity.ApplicationUser", "User")
                         .WithMany("Notifications")
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -771,18 +829,18 @@ namespace AyaSolhi_MVC.Migrations
                     b.Navigation("User");
                 });
 
-            modelBuilder.Entity("AyaSolhi_MVC.Models.Reservation", b =>
+            modelBuilder.Entity("AyaSolhi_MVC.Entity.Reservation", b =>
                 {
-                    b.HasOne("AyaSolhi_MVC.Models.Book", "Book")
+                    b.HasOne("AyaSolhi_MVC.Entity.Book", "Book")
                         .WithMany("Reservations")
                         .HasForeignKey("BookId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("AyaSolhi_MVC.Models.ApplicationUser", "User")
+                    b.HasOne("AyaSolhi_MVC.Entity.ApplicationUser", "User")
                         .WithMany("Reservations")
                         .HasForeignKey("UserId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.Navigation("Book");
@@ -790,15 +848,15 @@ namespace AyaSolhi_MVC.Migrations
                     b.Navigation("User");
                 });
 
-            modelBuilder.Entity("AyaSolhi_MVC.Models.Review", b =>
+            modelBuilder.Entity("AyaSolhi_MVC.Entity.Review", b =>
                 {
-                    b.HasOne("AyaSolhi_MVC.Models.Book", "Book")
+                    b.HasOne("AyaSolhi_MVC.Entity.Book", "Book")
                         .WithMany("Reviews")
                         .HasForeignKey("BookId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("AyaSolhi_MVC.Models.ApplicationUser", "User")
+                    b.HasOne("AyaSolhi_MVC.Entity.ApplicationUser", "User")
                         .WithMany("Reviews")
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -820,7 +878,7 @@ namespace AyaSolhi_MVC.Migrations
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserClaim<string>", b =>
                 {
-                    b.HasOne("AyaSolhi_MVC.Models.ApplicationUser", null)
+                    b.HasOne("AyaSolhi_MVC.Entity.ApplicationUser", null)
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -829,7 +887,7 @@ namespace AyaSolhi_MVC.Migrations
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserLogin<string>", b =>
                 {
-                    b.HasOne("AyaSolhi_MVC.Models.ApplicationUser", null)
+                    b.HasOne("AyaSolhi_MVC.Entity.ApplicationUser", null)
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -844,7 +902,7 @@ namespace AyaSolhi_MVC.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("AyaSolhi_MVC.Models.ApplicationUser", null)
+                    b.HasOne("AyaSolhi_MVC.Entity.ApplicationUser", null)
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -853,14 +911,14 @@ namespace AyaSolhi_MVC.Migrations
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserToken<string>", b =>
                 {
-                    b.HasOne("AyaSolhi_MVC.Models.ApplicationUser", null)
+                    b.HasOne("AyaSolhi_MVC.Entity.ApplicationUser", null)
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
                 });
 
-            modelBuilder.Entity("AyaSolhi_MVC.Models.ApplicationUser", b =>
+            modelBuilder.Entity("AyaSolhi_MVC.Entity.ApplicationUser", b =>
                 {
                     b.Navigation("BorrowRequests");
 
@@ -877,12 +935,7 @@ namespace AyaSolhi_MVC.Migrations
                     b.Navigation("Reviews");
                 });
 
-            modelBuilder.Entity("AyaSolhi_MVC.Models.Author", b =>
-                {
-                    b.Navigation("BookAuthors");
-                });
-
-            modelBuilder.Entity("AyaSolhi_MVC.Models.Book", b =>
+            modelBuilder.Entity("AyaSolhi_MVC.Entity.Book", b =>
                 {
                     b.Navigation("BookAuthors");
 
@@ -897,27 +950,27 @@ namespace AyaSolhi_MVC.Migrations
                     b.Navigation("Reviews");
                 });
 
-            modelBuilder.Entity("AyaSolhi_MVC.Models.BookCopy", b =>
+            modelBuilder.Entity("AyaSolhi_MVC.Entity.BookCopy", b =>
                 {
                     b.Navigation("Loans");
                 });
 
-            modelBuilder.Entity("AyaSolhi_MVC.Models.BorrowRequest", b =>
+            modelBuilder.Entity("AyaSolhi_MVC.Entity.BorrowRequest", b =>
                 {
-                    b.Navigation("Loans");
+                    b.Navigation("Loan");
                 });
 
-            modelBuilder.Entity("AyaSolhi_MVC.Models.Category", b =>
+            modelBuilder.Entity("AyaSolhi_MVC.Entity.Category", b =>
                 {
                     b.Navigation("Books");
                 });
 
-            modelBuilder.Entity("AyaSolhi_MVC.Models.Conversation", b =>
+            modelBuilder.Entity("AyaSolhi_MVC.Entity.Conversation", b =>
                 {
                     b.Navigation("Messages");
                 });
 
-            modelBuilder.Entity("AyaSolhi_MVC.Models.Shelf", b =>
+            modelBuilder.Entity("AyaSolhi_MVC.Entity.Shelf", b =>
                 {
                     b.Navigation("BookCopies");
                 });

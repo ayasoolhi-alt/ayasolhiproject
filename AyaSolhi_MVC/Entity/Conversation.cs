@@ -1,5 +1,6 @@
-﻿
-namespace AyaSolhi_MVC.Models
+﻿using AyaSolhi_MVC.Models;
+
+namespace AyaSolhi_MVC.Entity
 {
     public class Conversation
     {

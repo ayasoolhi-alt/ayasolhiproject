@@ -1,11 +1,15 @@
-﻿
-namespace AyaSolhi_MVC.Models
+﻿using System.ComponentModel.DataAnnotations;
+
+namespace AyaSolhi_MVC.Entity
 {
     public class BookCopy
     {
         public int Id { get; set; }
+
+        [Required, MaxLength(50)]
         public string CopyCode { get; set; } = string.Empty;
-        public string Status { get; set; } = "Available";
+
+        public CopyStatus Status { get; set; } = CopyStatus.Available;
 
         public int BookId { get; set; }
         public Book Book { get; set; } = null!;
