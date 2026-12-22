@@ -1,0 +1,382 @@
+﻿@model AyaSolhi_MVC.ViewModels.RegisterViewModel
+
+@{
+    ViewData["Title"] = "Inscription";
+    ViewData["IsAuthPage"] = true;
+}
+
+<style>
+    .auth-page {
+        min-height: calc(100vh - 76px);
+        display: flex;
+        background: #F5F1E8;
+        overflow: hidden;
+    }
+
+    .auth-visual {
+        position: relative;
+        width: 50%;
+        min-height: calc(100vh - 76px);
+        background-image: url('/images/login-library.png');
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+    }
+
+    .auth-wave {
+        position: absolute;
+        top: 0;
+        right: -1px;
+        width: 320px;
+        height: 100%;
+        z-index: 2;
+        pointer-events: none;
+    }
+
+    .auth-form-side {
+        width: 50%;
+        min-height: calc(100vh - 76px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 30px 45px;
+        background: #F5F1E8;
+    }
+
+    .auth-content {
+        width: 100%;
+        max-width: 460px;
+    }
+
+    .auth-title {
+        color: #1B2A4A;
+        font-weight: 700;
+        margin-bottom: 10px;
+    }
+
+    .auth-subtitle {
+        color: #5B6B8C;
+        margin-bottom: 22px;
+    }
+
+    .auth-input {
+        min-height: 45px;
+        border: 1px solid #E4DCC8;
+        border-radius: 12px;
+        background: #FAF8F3;
+        padding: 10px 16px;
+    }
+
+        .auth-input:focus {
+            border-color: #F4B942;
+            box-shadow: 0 0 0 3px rgba(244, 185, 66, .15);
+        }
+
+    .auth-btn {
+        min-height: 48px;
+        border-radius: 12px;
+        background: #F4B942;
+        border: none;
+        color: #1B2A4A;
+        font-weight: 700;
+        transition: .2s;
+    }
+
+        .auth-btn:hover {
+            background: #D99A1E;
+            color: #1B2A4A;
+        }
+
+    .auth-link {
+        color: #B7791F;
+        font-weight: 600;
+        text-decoration: underline;
+    }
+
+    .auth-password-group {
+        display: flex;
+    }
+
+        .auth-password-group .auth-input {
+            border-radius: 12px 0 0 12px;
+            flex: 1;
+            min-width: 0;
+        }
+
+    .auth-eye-btn {
+        min-width: 52px;
+        border: 1px solid #E4DCC8;
+        border-left: none;
+        border-radius: 0 12px 12px 0;
+        background: #FAF8F3;
+        color: #5B6B8C;
+        transition: .2s;
+    }
+
+        .auth-eye-btn:hover {
+            background: #F5F1E8;
+            color: #1B2A4A;
+        }
+
+    @@media (max-width: 768px) {
+        .auth-page {
+            flex-direction: column;
+            overflow: visible;
+        }
+
+        .auth-visual {
+            width: 100%;
+            min-height: 280px;
+        }
+
+        .auth-wave {
+            display: none;
+        }
+
+        .auth-form-side {
+            width: 100%;
+            min-height: auto;
+            padding: 35px 22px;
+        }
+    }
+</style>
+
+<div class="auth-page">
+
+    <div class="auth-visual">
+
+        <svg class="auth-wave"
+             viewBox="0 0 320 800"
+             preserveAspectRatio="none"
+             xmlns="http://www.w3.org/2000/svg">
+
+            <path d="M0 0
+            C35 115 105 175 190 285
+            C285 405 310 475 260 570
+            C215 660 145 735 155 800
+            L320 800
+            L320 0
+            Z"
+                  fill="#F5F1E8" />
+
+        </svg>
+
+    </div>
+
+    <div class="auth-form-side">
+
+        <div class="auth-content">
+
+            <div class="text-center">
+
+                <h2 class="auth-title">Créer un compte</h2>
+
+                <p class="auth-subtitle">
+                    Rejoignez notre bibliothèque intelligente
+                </p>
+
+            </div>
+
+            <form asp-controller="Account"
+                  asp-action="Register"
+                  method="post">
+
+                <div asp-validation-summary="ModelOnly"
+                     class="text-danger mb-3">
+                </div>
+
+                <div class="mb-3">
+
+                    <label asp-for="FullName" class="form-label">
+                        Nom complet
+                    </label>
+
+                    <input asp-for="FullName"
+                           class="form-control auth-input"
+                           placeholder="Votre nom complet" />
+
+                    <span asp-validation-for="FullName"
+                          class="text-danger">
+                    </span>
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label asp-for="UserName" class="form-label">
+                        Nom d'utilisateur
+                    </label>
+
+                    <input asp-for="UserName"
+                           class="form-control auth-input"
+                           placeholder="Votre username" />
+
+                    <span asp-validation-for="UserName"
+                          class="text-danger">
+                    </span>
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label asp-for="Email" class="form-label">
+                        Adresse email
+                    </label>
+
+                    <input asp-for="Email"
+                           class="form-control auth-input"
+                           placeholder="exemple@email.com" />
+
+                    <span asp-validation-for="Email"
+                          class="text-danger">
+                    </span>
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label asp-for="Password" class="form-label">
+                        Mot de passe
+                    </label>
+
+                    <div class="auth-password-group">
+
+                        <input asp-for="Password"
+                               type="password"
+                               id="registerPassword"
+                               class="form-control auth-input"
+                               placeholder="Minimum 6 caractères" />
+
+                        <button type="button"
+                                class="auth-eye-btn"
+                                id="toggleRegisterPassword"
+                                aria-label="Afficher le mot de passe">
+
+                            <i class="bi bi-eye" id="registerEyeIcon"></i>
+
+                        </button>
+
+                    </div>
+
+                    <span asp-validation-for="Password"
+                          class="text-danger">
+                    </span>
+
+                </div>
+
+                <div class="mb-4">
+
+                    <label asp-for="ConfirmPassword" class="form-label">
+                        Confirmer le mot de passe
+                    </label>
+
+                    <div class="auth-password-group">
+
+                        <input asp-for="ConfirmPassword"
+                               type="password"
+                               id="confirmPassword"
+                               class="form-control auth-input"
+                               placeholder="Confirmez votre mot de passe" />
+
+                        <button type="button"
+                                class="auth-eye-btn"
+                                id="toggleConfirmPassword"
+                                aria-label="Afficher le mot de passe">
+
+                            <i class="bi bi-eye" id="confirmEyeIcon"></i>
+
+                        </button>
+
+                    </div>
+
+                    <span asp-validation-for="ConfirmPassword"
+                          class="text-danger">
+                    </span>
+
+                </div>
+
+                <button type="submit" class="btn auth-btn w-100">
+
+                    <i class="bi bi-person-plus me-2"></i>
+                    S'inscrire
+
+                </button>
+
+            </form>
+
+            <div class="text-center mt-4">
+
+                <span class="text-muted">
+                    Vous avez déjà un compte ?
+                </span>
+
+                <a asp-controller="Account"
+                   asp-action="Login"
+                   class="auth-link ms-1">
+                    Se connecter
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts {
+
+    <partial name="_ValidationScriptsPartial" />
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const passwordInput = document.getElementById("registerPassword");
+            const togglePassword = document.getElementById("toggleRegisterPassword");
+            const eyeIcon = document.getElementById("registerEyeIcon");
+
+            if (passwordInput instanceof HTMLInputElement &&
+                togglePassword instanceof HTMLButtonElement &&
+                eyeIcon instanceof HTMLElement) {
+
+                togglePassword.addEventListener("click", function () {
+
+                    if (passwordInput.type === "password") {
+                        passwordInput.type = "text";
+                        eyeIcon.classList.remove("bi-eye");
+                        eyeIcon.classList.add("bi-eye-slash");
+                    } else {
+                        passwordInput.type = "password";
+                        eyeIcon.classList.remove("bi-eye-slash");
+                        eyeIcon.classList.add("bi-eye");
+                    }
+
+                });
+            }
+
+            const confirmInput = document.getElementById("confirmPassword");
+            const toggleConfirm = document.getElementById("toggleConfirmPassword");
+            const confirmIcon = document.getElementById("confirmEyeIcon");
+
+            if (confirmInput instanceof HTMLInputElement &&
+                toggleConfirm instanceof HTMLButtonElement &&
+                confirmIcon instanceof HTMLElement) {
+
+                toggleConfirm.addEventListener("click", function () {
+
+                    if (confirmInput.type === "password") {
+                        confirmInput.type = "text";
+                        confirmIcon.classList.remove("bi-eye");
+                        confirmIcon.classList.add("bi-eye-slash");
+                    } else {
+                        confirmInput.type = "password";
+                        confirmIcon.classList.remove("bi-eye-slash");
+                        confirmIcon.classList.add("bi-eye");
+                    }
+
+                });
+            }
+
+        });
+    </script>
+}
